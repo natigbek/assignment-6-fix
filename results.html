@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Results | GrahamCard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">GrahamCard</div>
+    <nav class="nav-links">
+      <a href="index.html">Landing</a>
+      <a href="game.html">Play</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="panel-head">
+      <h2>Results</h2>
+      <p class="muted" id="meta"></p>
+    </div>
+    <section class="panel replay-area" style="display:grid;grid-template-columns:360px 1fr;gap:16px;">
+      <div>
+        <h3>Moves</h3>
+        <ul id="movesList" style="list-style:none;padding:0;margin:0;max-height:60vh;overflow:auto;"></ul>
+      </div>
+      <div>
+        <h3>Board at move</h3>
+        <div class="panel game-layout" id="replayArea">
+          <div class="top-row">
+            <div class="pile">
+              <div class="pile-title">Stock</div>
+              <div class="card-stack" id="replayStock"></div>
+            </div>
+            <div class="pile">
+              <div class="pile-title">Waste</div>
+              <div class="card-stack" id="replayWaste"></div>
+            </div>
+            <div class="pile">
+              <div class="pile-title">Foundation 1</div>
+              <div class="card-stack" data-foundation="0" id="replayF0"></div>
+            </div>
+            <div class="pile">
+              <div class="pile-title">Foundation 2</div>
+              <div class="card-stack" data-foundation="1" id="replayF1"></div>
+            </div>
+            <div class="pile">
+              <div class="pile-title">Foundation 3</div>
+              <div class="card-stack" data-foundation="2" id="replayF2"></div>
+            </div>
+            <div class="pile">
+              <div class="pile-title">Foundation 4</div>
+              <div class="card-stack" data-foundation="3" id="replayF3"></div>
+            </div>
+            <div></div>
+          </div>
+          <div class="bottom-row" id="replayTableau"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Replay snapshot per move. Not playable.</p>
+  </footer>
+
+  <script type="module" src="js/results.js"></script>
+</body>
+</html>

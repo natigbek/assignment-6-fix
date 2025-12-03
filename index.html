@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrahamCard | Klondike</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">GrahamCard</div>
+    <nav class="nav-links">
+      <a href="game.html">Play</a>
+      <a href="profile.html">Profile</a>
+      <a href="#testing">Testing Focus</a>
+    </nav>
+  </header>
+
+  <main class="page landing">
+    <section class="panel" id="loginPanel">
+      <div class="panel-head">
+        <h2>Log in</h2>
+        <p class="muted">Use your account to save games to the cloud.</p>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-field">
+          <label for="login-username">Username or Email</label>
+          <input id="login-username" type="text">
+        </div>
+        <div class="profile-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password">
+        </div>
+      </div>
+      <div class="controls">
+        <button id="loginBtn" class="primary">Log In</button>
+        <button id="registerToggle">Need an account?</button>
+      </div>
+      <div id="registerForm" class="profile-grid" style="display:none;margin-top:12px;">
+        <div class="profile-field"><label>Username</label><input id="reg-username"></div>
+        <div class="profile-field"><label>Email</label><input id="reg-email" type="email"></div>
+        <div class="profile-field"><label>Password</label><input id="reg-password" type="password"></div>
+        <div class="profile-field"><label>First name</label><input id="reg-first"></div>
+        <div class="profile-field"><label>Last name</label><input id="reg-last"></div>
+        <div class="profile-field"><label>City</label><input id="reg-city"></div>
+      </div>
+      <div class="controls" id="registerActions" style="display:none;">
+        <button id="registerBtn" class="primary">Register</button>
+      </div>
+      <div id="authMessage" class="muted"></div>
+    </section>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Klondike Solitaire</p>
+        <h1>Deal, stack, and win right in your browser.</h1>
+        <p class="lede">
+          A lightweight, fully client-side implementation of Klondike with a simple profile and
+          local game history. No backend required—just shuffle and play.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="game.html">Start Playing</a>
+          <a class="button ghost" href="profile.html">View Profile & History</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-splash">
+          <div class="card red">♥ A</div>
+          <div class="card black">♣ K</div>
+          <div class="card red">♦ Q</div>
+          <div class="card black">♠ J</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="testing">
+      <div class="panel-head">
+        <h2>Derby Day Testing Guide</h2>
+        <p>Only test what is ready. Everything below is implemented and ready for feedback.</p>
+      </div>
+      <ul class="feature-list">
+        <li><span class="tag ready">Ready</span> Playable Klondike game (draw 1) with tableau, waste, foundations, and valid move checks.</li>
+        <li><span class="tag ready">Ready</span> New game / reset flow and scoring + move counter.</li>
+        <li><span class="tag ready">Ready</span> Local profile page with editable user info stored in browser.</li>
+        <li><span class="tag ready">Ready</span> Game history saved locally; finish a game to log it on your profile.</li>
+        <li><span class="tag ready">Ready</span> HTTPS-friendly static build (deploy anywhere that serves static files over HTTPS).</li>
+      </ul>
+      <p class="note">Not implemented: GitHub OAuth, server-backed storage, autocomplete, undo/redo, move-by-move replay.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>How scoring works</h2>
+        <p>Simple and transparent scoring to keep games comparable.</p>
+      </div>
+      <div class="scoring-grid">
+        <div class="scoring-item">
+          <h3>+5</h3>
+          <p>Move card to foundation</p>
+        </div>
+        <div class="scoring-item">
+          <h3>+1</h3>
+          <p>Flip a face-down tableau card</p>
+        </div>
+        <div class="scoring-item">
+          <h3>-1</h3>
+          <p>Recycle the stock</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for CS 4288 Derby Day. Deployed over HTTPS for testing.</p>
+  </footer>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

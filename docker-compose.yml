@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  api:
+    build: ./server
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongo:27017/grahamcard
+      - JWT_SECRET=changeme-super-secret
+      - CLIENT_ORIGIN=http://localhost:8000
+      - COOKIE_SECURE=false
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_DATABASE=grahamcard
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mongo_data:

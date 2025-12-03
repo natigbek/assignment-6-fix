@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | GrahamCard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">GrahamCard</div>
+    <nav class="nav-links">
+      <a href="index.html">Landing</a>
+      <a href="game.html">Play</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="panel profile-card">
+      <div class="panel-head">
+        <h2>Your Profile</h2>
+        <p class="muted">Profile data is stored in the server DB and shared across sessions.</p>
+      </div>
+      <div id="profileStatus" class="muted"></div>
+      <div class="profile-grid">
+        <div class="profile-field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="off">
+        </div>
+        <div class="profile-field">
+          <label for="firstName">First name</label>
+          <input id="firstName" type="text" autocomplete="given-name">
+        </div>
+        <div class="profile-field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" type="text" autocomplete="family-name">
+        </div>
+        <div class="profile-field">
+          <label for="city">City</label>
+          <input id="city" type="text" autocomplete="address-level2">
+        </div>
+        <div class="profile-field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email">
+        </div>
+      </div>
+      <div class="controls">
+        <button id="saveProfile" class="primary">Save Profile</button>
+        <button id="resetProfile">Reset to Defaults</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Saved Games (Active)</h2>
+        <p class="muted">Click resume to jump back into a saved game.</p>
+      </div>
+      <table class="history-table" id="savedGamesTable">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Started</th>
+            <th>Moves</th>
+            <th>Score</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Game History</h2>
+        <p class="muted">Games are saved whenever you hit "Finish & Save" from the game page.</p>
+      </div>
+      <table class="history-table" id="historyTable">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Started</th>
+            <th>Moves</th>
+            <th>Score</th>
+            <th>Results</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Profile and history stay in this browser. Clear storage to start fresh.</p>
+  </footer>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

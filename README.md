@@ -1,50 +1,41 @@
-# CS 4288: Web-based System Architecture 
-## Programming Assignment 6
+# GrahamCard: Klondike Solitaire
 
-## Overview
+Minimal, static Klondike Solitaire built for Derby Day. Everything runs client-side with no backend dependencies.
 
-This is it!  In this assignment you will get to a deployed web-based Klondike Solitaire application.  Let's get started...
+## Pages
+- `index.html` — Landing page with testing guide and quick links.
+- `game.html` — Playable Klondike (draw 1), score + move counter, finish/save button.
+- `profile.html` — Editable profile stored in `localStorage` plus local game history.
 
-On the Derby Day your application will be evaluated by a number of other students in class.  Your application will earn points based on its capabilities (see below).
+## Run locally
+1) `docker-compose up --build` (API on http://localhost:4000, Mongo on 27017).  
+2) Seed initial user: `docker-compose run --rm api npm run seed` (defaults to username `natha`, email `natigbek@gmail.com`, password `changeme123`).  
+3) Serve frontend from repo root: `python3 -m http.server 8000`.  
+4) Open http://localhost:8000, log in, play. The frontend talks to the API at http://localhost:4000 in dev.
 
-IMPORTANT: Modify your landing page to list which items below should be tested.  That way someone coming to your site knows what they should spend time on and what they should not waste their time on.
+## Deploy over HTTPS
+Serve the repo as static files from any HTTPS host (GitHub Pages, Netlify, S3+CloudFront, etc.). All assets are relative-path and work from the site root.
 
-* 30% of your grade will be awarded based on a manual code review by the instructor
-* 70+% of your grade will be based on the Derby Day peer review  
-* It is possible to earn more than 100% of the points
-* You are free to change, add or remove any code within your application.  All reused code (not recorded into package.json) must be attributed
+## API + DB (Express + Mongo)
+- `docker-compose up --build` starts the API on `http://localhost:4000` and Mongo on `27017`.
+- Configure environment in `server/.env` (see `.env.example`). `CLIENT_ORIGIN` must be your HTTPS frontend origin in production and set `COOKIE_SECURE=true`.
+- Seed initial user: `docker-compose run --rm api npm run seed` (defaults to username `natha`, email `natigbek@gmail.com`, password `changeme123`—change in `server/src/seed.js`).
+- Routes:
+- `POST /api/auth/register|login|logout|me`
+- `PUT /api/profile` (update profile; enforces unique username/email)
+- `GET /api/games/active|history`
+- `GET /api/games/:id`
+- `POST /api/games` (create active), `PUT /api/games/:id` (update active), `POST /api/games/:id/finish`
 
-### Here are the places to earn (or lose) points:
+## HTTPS deploy notes
+- Put the static site behind an HTTPS host (e.g., Netlify for static, or an Nginx reverse proxy on AWS/Render/Heroku with cert-manager/Let’s Encrypt).
+- Expose the API on the same origin/domain (preferred) to avoid CORS/cookie issues; otherwise update `CLIENT_ORIGIN` and the frontend fetch base accordingly.
+- Ensure a stable IP/domain and a CA-issued cert (Let’s Encrypt is fine) for Derby Day—no Chrome warnings allowed.
 
-1. (30 points - mandatory) Instructor code review.  Is it clean, well-structured, modular code.
+## Scoring model
+- +5: move card to foundation  
+- +1: flip a face-down tableau card  
+- -1: recycle stock  
 
-1. (20 points - mandatory) You need to deploy with HTTPS.  It must be publicly available on the general internet (not just on Vandy campus).  The IP address must not change for the 3 days prior to the Derby and during the entire Derby Day.  This means AWS is an excellent option, but not the only one.  You must employ HTTPS with a CA issued certificate.  Must not pop any warnings or errors on users' Chrome browser.
-
-1. (10 points) Enable modification of a user's profile.  Must be saved back to the DB and viewable immediately by anyone else the going to the user's profile page and within the user's own header component.
-
-1. (10 points) Fully working "results" page.  Must display information for every move in a game.
-
-1. (30 points) If results page is fully working (see above), additional points can be earned if each move is click-able and renders the state of the game after the completion of the clicked move.  Game does not need to be playable from that rendering.
-
-1. (40 points) Register and log in via Github.  Offer users the ability register and login using either native auth or the Github OAuth mechanism discussed in class.  You must never directly ask the user for their username, password, or any other information if they choose Github - it must all be pulled from Github.
-
-1. (40 points) Autocomplete button.  Will play all valid moves from the piles to the stacks.  Must send (and validate) each move to the server.  Should be clickable at any time as long as there are valid moves.
-
-1. (10 points) Recognize end of game, i.e. that there are no moves from piles to the stacks and that there are no useable moves from the discard pile to the stacks.  This recognition may ignore rearrangements of the piles that would result in new moves becoming available.  So, if end-of-game is recognized, prompt user if they want to end game.  The other possible end of game is that all cards have been successfully moved to the four foundation piles.
-
-1. (10 points) Infinite undo/redo.  Two UI buttons that let the user undo all moves back to the start of the game.  This will require new REST API endpoints to properly handle game state.  The redo stack should always be cleared if the user plays a new move.
-
-1. (-10 points) Game not playable.  You had to implement all of the gameplay mechanics for Assignment 5, so this should be solid.
-
-1. (-10 points) Console is spewing any errors or warnings.  I like it clean people!
-
-### Super Bonus Points
-
-* 10 points - Awarded to the one most attractive application as voted on by the other students.  A tie will split the points.
-
-* 10 points - Awarded to the one student with the smallest client JS bundle (```/public/main.js```).  A tie will split the points
-
-
-## Submission:
-
-You must still commit your code to your repo by the start of class on Derby Day.  Failure to do so will result in the loss of the 30 points from code review.  Failure to publicly host the application during the Derby will result in the loss of 70+% of your points.  You have to make this happen.
+## Not implemented (future work)
+GitHub OAuth, server-backed storage, autocomplete, undo/redo, move replay.
